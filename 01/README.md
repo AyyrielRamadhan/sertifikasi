@@ -1,74 +1,172 @@
-# Certificate 01 - Introduction to Distributed SQL
+# Sertifikat 01 — Introduction to Distributed SQL
 
-<p align="justify"><strong>Certificate:</strong> YugabyteDB University</p>
+<p align="justify">Laporan ini mendokumentasikan proses penyelesaian sertifikasi <strong>Introduction to Distributed SQL</strong> dari <strong>YugabyteDB University</strong>. Praktik mencakup pembuatan klaster YugabyteDB Managed, penyiapan node YugabyteDB lokal, pembuatan database dan tabel, pengisian data sampel, hingga verifikasi hasil melalui <code>ysqlsh</code>.</p>
 
-<p align="justify"><strong>Topik:</strong> Introduction to Distributed SQL</p>
+## 📋 Informasi Sertifikasi
+
+| Komponen       | Keterangan                                                                    |
+| -------------- | ----------------------------------------------------------------------------- |
+| Peserta        | Muhammad Rezky Ayyriel Ramadhan                                               |
+| Penyelenggara  | YugabyteDB University                                                         |
+| Topik          | Introduction to Distributed SQL                                               |
+| Level          | Practitioner                                                                  |
+| Tanggal terbit | 4 Desember 2026                                                               |
+| Berlaku hingga | 3 Desember 2028                                                               |
+| ID Kredensial  | `57959018-9a35-462f-b2d2-ad57e2bfc53a`                                        |
+| Verifikasi     | [credential.net](https://credential.net/57959018-9a35-462f-b2d2-ad57e2bfc53a) |
+
+---
+
+<a id="ringkasan"></a>
+
+## 📌 Ringkasan
+
+<p align="justify">Sertifikasi ini memperkenalkan konsep <strong>Distributed SQL</strong> melalui praktik langsung menggunakan YugabyteDB. Peserta membuat klaster <em>YugabyteDB Managed Free</em> di cloud, lalu menyiapkan node YugabyteDB lokal untuk menjalankan rangkaian skrip SQL. Praktik dilanjutkan dengan pembuatan database <code>ybu_demo</code>, pembuatan empat tabel relasional (<code>tbl_products</code>, <code>tbl_users</code>, <code>tbl_orders</code>, dan <code>tbl_reviews</code>), pengisian data sampel, serta verifikasi jumlah baris dan isi tabel menggunakan <code>ysqlsh</code>.</p>
+
+---
+
+<a id="tujuan"></a>
+
+## 🎯 Tujuan Pembelajaran
+
+Setelah menyelesaikan praktik ini, peserta mampu:
+
+- Memahami konsep dasar Distributed SQL dan peran YugabyteDB di dalamnya.
+- Membuat dan mengelola klaster YugabyteDB Managed melalui konsol cloud.
+- Menjalankan node YugabyteDB lokal menggunakan perintah `yugabyted`.
+- Membuat database, tabel, dan relasi data menggunakan SQL.
+- Mengisi data sampel serta memverifikasi hasilnya melalui `ysqlsh`.
+
+---
+
+<a id="lingkungan"></a>
+
+## 🧰 Prasyarat
+
+Prasyarat yang perlu disiapkan:
+
+- Akun YugabyteDB Managed (dapat mendaftar melalui LinkedIn, GitHub, Google, atau email).
+- YugabyteDB yang sudah terpasang pada lingkungan Linux/WSL.
+- Browser untuk mengakses konsol YugabyteDB Managed.
+
+---
+
+<a id="daftar-isi"></a>
+
+## 🗂️ Daftar Isi
+
+1. [Lab 1 — Registrasi Akun YugabyteDB Managed](#lab-1)
+2. [Lab 2 — Membuat Klaster YugabyteDB Managed](#lab-2)
+3. [Lab 3 — Menyiapkan Node YugabyteDB Lokal](#lab-3)
+4. [Lab 4 — Menyiapkan Skrip SQL](#lab-4)
+5. [Lab 5 — Mengisi Data Sampel](#lab-5)
+6. [Lab 6 — Membuat Query Verifikasi](#lab-6)
+7. [Lab 7 — Menjalankan Seluruh Skrip dan Memeriksa Hasil](#lab-7)
+8. [Lab 8 — Menghentikan Node](#lab-8)
+9. [Sertifikat](#sertifikat)
+10. [Kesimpulan](#kesimpulan)
 
 ---
 
 ## ⏩ Langkah-Langkah Sertifikasi
 
-### 1. LAB 1: Buat Klaster YugabyteDB Managed
+<a id="lab-1"></a>
 
-Kunjungi https://cloud.yugabyte.com/signup di tab browser baru.
+### Lab 1 — Registrasi Akun YugabyteDB Managed
 
-<img src="images/01_Daftar_Akun.png" width="700">
+<p align="justify">Kunjungi <a href="https://cloud.yugabyte.com/signup">https://cloud.yugabyte.com/signup</a> di tab browser baru. Jika sudah memiliki akun, pilih <strong>Log in</strong>. Jika belum, buat akun terlebih dahulu dengan memilih salah satu metode login yang tersedia, yaitu LinkedIn, GitHub, atau Google, maupun dengan memasukkan email dan password.</p>
 
-Jika sudah memiliki akun klik Log in, namun jika belum bisa membuat akun terlebih dahulu dengan memilih tiga menu pilihan login yaitu menggunakan akun LinkedIn, Github, dan Google atau bisa juga dengan memasukan email dan password untuk mendaftarkan akun.
-
----
-
-### 2. LAB 2: Buat Klaster YugabyteDB Managed
-
-Pada Getting Started, pilih Create a free cluster untuk membuat Cluster wizard.
-
-<img src="images/02_Buat_Kluster.png" width="700">
+<p align="center">
+  <img src="images/01_Daftar_Akun.png" width="700" alt="Halaman pendaftaran akun YugabyteDB Managed">
+  <br>
+  <em>Gambar 1. Halaman pendaftaran akun YugabyteDB Managed.</em>
+</p>
 
 ---
 
-Pertama, pilih YugabyteDB Managed Free, lalu di bilah bawah, pilih Berikutnya.
+<a id="lab-2"></a>
 
-<img src="images/03_Buat_Kluster.png" width="700">
+### Lab 2 — Membuat Klaster YugabyteDB Managed
+
+<p align="justify">Pada halaman <strong>Getting Started</strong>, pilih <strong>Create a free cluster</strong> untuk membuka wizard pembuatan klaster.</p>
+
+<p align="center">
+  <img src="images/02_Buat_Kluster.png" width="700" alt="Tombol Create a free cluster pada halaman Getting Started">
+  <br>
+  <em>Gambar 2. Tombol <strong>Create a free cluster</strong> pada halaman Getting Started.</em>
+</p>
+
+#### 2.1 Memilih Jenis Klaster
+
+<p align="justify">Pilih <strong>YugabyteDB Managed Free</strong>, lalu pada bilah bawah pilih <strong>Next</strong>.</p>
+
+<p align="center">
+  <img src="images/03_Buat_Kluster.png" width="700" alt="Pemilihan jenis klaster YugabyteDB Managed Free">
+  <br>
+  <em>Gambar 3. Pemilihan jenis klaster <strong>YugabyteDB Managed Free</strong>.</em>
+</p>
+
+#### 2.2 Memilih Penyedia dan Nama Klaster
+
+<p align="justify">Pilih penyedia cloud <strong>AWS</strong> atau <strong>GCP</strong>. Pada praktik ini digunakan penyedia <strong>AWS</strong> dengan nama klaster <code>cluster-1</code>.</p>
+
+<p align="center">
+  <img src="images/04_Pilih_Penyedia.png" width="700" alt="Pemilihan penyedia AWS dan nama klaster cluster-1">
+  <br>
+  <em>Gambar 4. Pemilihan penyedia <strong>AWS</strong> dan nama klaster <code>cluster-1</code>.</em>
+</p>
+
+#### 2.3 Memilih Region
+
+<p align="justify">Pilih wilayah yang dekat dengan lokasi Anda, kemudian pilih <strong>Next</strong>.</p>
+
+<p align="center">
+  <img src="images/05_Pilih_Wilayah.png" width="700" alt="Pemilihan region penempatan klaster">
+  <br>
+  <em>Gambar 5. Pemilihan region penempatan klaster.</em>
+</p>
+
+#### 2.4 Mengatur Kredensial Database
+
+<p align="justify">Pilih kredensial default atau atur kredensial sendiri yang akan digunakan untuk terhubung ke database YugabyteDB Managed.</p>
+
+<p align="center">
+  <img src="images/06_Pilih_Kredensial.png" width="700" alt="Pengaturan kredensial database">
+  <br>
+  <em>Gambar 6. Pengaturan kredensial database.</em>
+</p>
+
+#### 2.5 Membuat dan Mengunduh Kredensial Klaster
+
+<p align="justify">Pilih <strong>Download credentials</strong> dan simpan kredensial pada lokasi yang aman, lalu pilih <strong>Create Cluster</strong>. Setelah proses selesai, akan muncul halaman detail klaster yang telah dibuat.</p>
+
+<p align="center">
+  <img src="images/07_Unduh_Kredensial.png" width="700" alt="Tombol unduh kredensial klaster">
+  <br>
+  <em>Gambar 7. Tombol unduh kredensial klaster.</em>
+</p>
+
+<p align="center">
+  <img src="images/08_Create_Cluster.png" width="700" alt="Halaman detail klaster yang berhasil dibuat">
+  <br>
+  <em>Gambar 8. Halaman detail klaster yang berhasil dibuat.</em>
+</p>
+
+<p align="justify">Unduh file kredensial klaster, misalnya <code>cluster-1 credentials.txt</code>, dan simpan file tersebut dengan aman.</p>
+
+<p align="center">
+  <img src="images/09_Install_CA_Certificate.png" width="700" alt="Unduhan file kredensial cluster-1">
+  <br>
+  <em>Gambar 9. Unduhan file kredensial <code>cluster-1 credentials.txt</code>.</em>
+</p>
 
 ---
 
-Pilih penyedia AWS atau GCP . Karena disini menggunakan penyedia AWS error jadi menggunakan penyedia AWS dan Masukan nama cluster-1.
+<a id="lab-3"></a>
 
-<img src="images/04_Pilih_Penyedia.png" width="700">
+### Lab 3 — Menyiapkan Node YugabyteDB Lokal
 
----
-
-Pilih wilayah yang dekat dengan Anda, lalu pilih Berikutnya
-
-<img src="images/05_Pilih_Wilayah.png" width="700">
-
----
-
-Pilih kredensial default atau atur kredensial Anda sendiri yang akan Anda gunakan untuk terhubung ke basis data YugabyteDB Managed Anda.
-
-<img src="images/06_Pilih_Kredensial.png" width="700">
-
----
-
-Pilih Unduh kredensial dan simpan kredensial Anda di lokasi yang aman dan pilih Create Cluster
-
-<img src="images/07_Unduh_Kredensial.png" width="700">
-
----
-
-Kemudian akan muncul Detail Klaster yang telah dibuat
-
-<img src="images/08_Create_Cluster.png" width="700">
-
----
-
-Unduh file kredensial klaster seperti cluster-1 credentials.txt
-
-<img src="images/09_Install_CA_Certificate.png" width="700">
-
----
-
-Menyalakan Server
+<p align="justify">Setelah klaster managed dibuat, jalankan node YugabyteDB lokal untuk keperluan praktik SQL. Naikkan batas <em>file descriptor</em> dan proses, kemudian jalankan <code>yugabyted start</code> dengan direktori basis data dan alamat advertise yang ditentukan.</p>
 
 ```bash
 cd ~
@@ -77,31 +175,45 @@ ulimit -u 12000
 yugabyted start --base_dir=${HOME}/var/node1 --advertise_address=127.0.0.1
 ```
 
-<img src="images/10_Menyalakan_Server.png" width="700">
+<p align="center">
+  <img src="images/10_Menyalakan_Server.png" width="700" alt="Menjalankan node YugabyteDB lokal dengan yugabyted start">
+  <br>
+  <em>Gambar 10. Menjalankan node YugabyteDB lokal dengan <code>yugabyted start</code>.</em>
+</p>
 
----
-
-Cek status
+<p align="justify">Periksa status node untuk memastikan proses berjalan dengan baik.</p>
 
 ```bash
 yugabyted status --base_dir=${HOME}/var/node1
 ```
 
-<img src="images/11_Cek_Status.png" width="700">
+<p align="center">
+  <img src="images/11_Cek_Status.png" width="700" alt="Status node YugabyteDB setelah dijalankan">
+  <br>
+  <em>Gambar 11. Status node YugabyteDB setelah dijalankan.</em>
+</p>
 
 ---
 
-Membuat File Skrip SQL
+<a id="lab-4"></a>
+
+### Lab 4 — Menyiapkan Skrip SQL
+
+<p align="justify">Pindah ke direktori kerja, lalu siapkan folder <code>sql</code> sebagai tempat penyimpanan seluruh skrip SQL yang akan dijalankan.</p>
 
 ```bash
 cd /mnt/c/Users/LENOVO/Desktop/Praktik10
 ```
 
-<img src="images/12_Buat_File_Skrip_SQL.png" width="700">
+<p align="center">
+  <img src="images/12_Buat_File_Skrip_SQL.png" width="700" alt="Berpindah ke direktori kerja Praktik10">
+  <br>
+  <em>Gambar 12. Berpindah ke direktori kerja <code>Praktik10</code>.</em>
+</p>
 
----
+#### 4.1 Skrip Pembuatan Database
 
-Buat basis data dengan tabel
+<p align="justify">Buat skrip <code>sql/01_create_database.sql</code> yang menghapus database <code>ybu_demo</code> bila sudah ada, lalu membuatnya kembali dan beralih ke database tersebut.</p>
 
 ```bash
 cat << 'EOF' > sql/01_create_database.sql
@@ -111,11 +223,15 @@ CREATE DATABASE ybu_demo;
 EOF
 ```
 
-<img src="images/13_Buat_Basis_Data.png" width="700">
+<p align="center">
+  <img src="images/13_Buat_Basis_Data.png" width="700" alt="Skrip pembuatan database ybu_demo">
+  <br>
+  <em>Gambar 13. Skrip pembuatan database <code>ybu_demo</code>.</em>
+</p>
 
----
+#### 4.2 Skrip Pembuatan Tabel
 
-Buat empat tabel: tbl_products , tbl_users , tbl_orders , dan tbl_reviews
+<p align="justify">Buat skrip <code>sql/02_create_tables.sql</code> untuk membuat empat tabel, yaitu <code>tbl_products</code>, <code>tbl_users</code>, <code>tbl_orders</code>, dan <code>tbl_reviews</code>. Skrip diakhiri dengan perintah <code>\d</code> dan <code>\di</code> untuk menampilkan daftar tabel serta indeks.</p>
 
 ```bash
 cat << 'EOF' > sql/02_create_tables.sql
@@ -173,11 +289,23 @@ CREATE TABLE tbl_reviews (
 EOF
 ```
 
-<img src="images/14_Buat_Empat_Tabel.png" width="700">
+<p align="center">
+  <img src="images/14_Buat_Empat_Tabel.png" width="700" alt="Skrip pembuatan empat tabel">
+  <br>
+  <em>Gambar 14. Skrip pembuatan empat tabel.</em>
+</p>
 
 ---
 
-Masukkan data ke **tbl_products**
+<a id="lab-5"></a>
+
+### Lab 5 — Mengisi Data Sampel
+
+<p align="justify">Seluruh data sampel disimpan dalam satu file, yaitu <code>sql/03_insert_data.sql</code>. Buat file tersebut melalui blok pertama, kemudian tambahkan data tabel berikutnya secara berurutan menggunakan operator <code>&gt;&gt;</code> agar isi file tidak tertimpa.</p>
+
+#### 5.1 Data tbl_products
+
+<p align="justify">Masukkan 15 baris data ke tabel <code>tbl_products</code> sebagai berikut.</p>
 
 ```bash
 INSERT INTO tbl_products (id, category, created_at, ean, price, rating, title, vendor) VALUES (1,'Gizmo','2017-07-19T19:44:56.582Z',1018947080336,29.463261130679875,4.6,'Rustic Paper Wallet','Swaniawski, Casper and Hilll');
@@ -197,11 +325,15 @@ INSERT INTO tbl_products (id, category, created_at, ean, price, rating, title, v
 INSERT INTO tbl_products (id, category, created_at, ean, price, rating, title, vendor) VALUES (15,'Widget','2016-09-08T14:42:57.264Z',5881647583898,25.0987635271891,4.0,'Aerodynamic Paper Computer','Friesen-Anderson');
 ```
 
-<img src="images/15_TBL_PRODUCTS.png" width="700">
+<p align="center">
+  <img src="images/15_TBL_PRODUCTS.png" width="700" alt="Data yang dimasukkan ke tabel tbl_products">
+  <br>
+  <em>Gambar 15. Data yang dimasukkan ke tabel <code>tbl_products</code>.</em>
+</p>
 
----
+#### 5.2 Data tbl_users
 
-Masukkan data ke **tbl_users**
+<p align="justify">Tambahkan 15 baris data ke tabel <code>tbl_users</code>.</p>
 
 ```bash
 INSERT INTO tbl_users (created_at,source,name,city,birth_date,latitude,zip,password,id,longitude,address,state,email) VALUES ('2017-10-07T01:34:35.462Z','Twitter','Hudson Borer','Wood River','1986-12-12',40.71314890000001,68883,'ccca881f-3e4b-4e5c-8336-354103604af6',1,-98.5259864,'9611-9809 West Rosedale Road','NE','borer-hudson@yahoo.com');
@@ -221,11 +353,15 @@ INSERT INTO tbl_users (created_at,source,name,city,birth_date,latitude,zip,passw
 INSERT INTO tbl_users (created_at,source,name,city,birth_date,latitude,zip,password,id,longitude,address,state,email) VALUES ('2018-12-20T17:50:32.296Z','Twitter','Bertrand Romaguera','El Paso','2000-02-14',35.1080351,72045,'2734ae7a-aa25-4907-9d2e-a6992750db60',15,-92.0101859,'258 Opal Road','AR','romaguera.bertrand@gmail.com');
 ```
 
-<img src="images/16_TBL_USERS.png" width="700">
+<p align="center">
+  <img src="images/16_TBL_USERS.png" width="700" alt="Data yang dimasukkan ke tabel tbl_users">
+  <br>
+  <em>Gambar 16. Data yang dimasukkan ke tabel <code>tbl_users</code>.</em>
+</p>
 
----
+#### 5.3 Data tbl_orders
 
-Masukkan data ke **tbl_orders**
+<p align="justify">Tambahkan 15 baris data ke tabel <code>tbl_orders</code>.</p>
 
 ```bash
 INSERT INTO tbl_orders (id,created_at,discount,product_id,quantity,subtotal,tax,total,user_id) VALUES (9,'2017-05-03T16:00:54.923Z',3.594742155259162,184,3,77.3982748679465,4.26,81.6742695904106,1);
@@ -245,11 +381,15 @@ INSERT INTO tbl_orders (id,created_at,discount,product_id,quantity,subtotal,tax,
 INSERT INTO tbl_orders (id,created_at,discount,product_id,quantity,subtotal,tax,total,user_id) VALUES (76,'2016-12-19T19:40:17.782Z',NULL,185,2,26.384667225677738,1.72,28.098902628941254,15);
 ```
 
-<img src="images/17_TBL_ORDERS.png" width="700">
+<p align="center">
+  <img src="images/17_TBL_ORDERS.png" width="700" alt="Data yang dimasukkan ke tabel tbl_orders">
+  <br>
+  <em>Gambar 17. Data yang dimasukkan ke tabel <code>tbl_orders</code>.</em>
+</p>
 
----
+#### 5.4 Data tbl_reviews
 
-Masukkan data ke **tbl_reviews**
+<p align="justify">Tambahkan 15 baris data ke tabel <code>tbl_reviews</code>.</p>
 
 ```bash
 INSERT INTO tbl_reviews (id,body,created_at,product_id,rating,reviewer) VALUES (1,'Ad perspiciatis quis et consectetur. Laboriosam fuga voluptas ut et modi ipsum. Odio et eum numquam eos nisi. Assumenda aut magnam libero maiores nobis vel beatae officia.','2018-05-15T20:25:48.517Z',1,5,'christ');
@@ -269,11 +409,19 @@ INSERT INTO tbl_reviews (id,body,created_at,product_id,rating,reviewer) VALUES (
 INSERT INTO tbl_reviews (id,body,created_at,product_id,rating,reviewer) VALUES (15,'Minus minima ea fugit vero consectetur. Voluptatibus dignissimos quibusdam alias quam eos deserunt maxime. Dolorem exercitationem ex nobis et esse odit accusamus voluptatum.','2019-11-30T07:00:39.059Z',3,4,'jalon.pagac');
 ```
 
-<img src="images/18_TBL_REVIEWS.png" width="700">
+<p align="center">
+  <img src="images/18_TBL_REVIEWS.png" width="700" alt="Data yang dimasukkan ke tabel tbl_reviews">
+  <br>
+  <em>Gambar 18. Data yang dimasukkan ke tabel <code>tbl_reviews</code>.</em>
+</p>
 
 ---
 
-Jalankan Query dan Verifikasi Hasil
+<a id="lab-6"></a>
+
+### Lab 6 — Membuat Query Verifikasi
+
+<p align="justify">Buat skrip <code>sql/04_verification_queries.sql</code> untuk menghitung jumlah baris pada setiap tabel dan menampilkan sebagian data produk sebagai bahan verifikasi.</p>
 
 ```bash
 cat << 'EOF' > sql/04_verification_queries.sql
@@ -286,11 +434,19 @@ SELECT id, category, title, price FROM tbl_products;
 EOF
 ```
 
-<img src="images/19_Jalankan_Query.png" width="700">
+<p align="center">
+  <img src="images/19_Jalankan_Query.png" width="700" alt="Skrip query verifikasi">
+  <br>
+  <em>Gambar 19. Skrip query verifikasi.</em>
+</p>
 
 ---
 
-Kemudian menjalankan seluruh skrip SQL ke server YugabyteDB dan Cek Hasilnya:
+<a id="lab-7"></a>
+
+### Lab 7 — Menjalankan Seluruh Skrip dan Memeriksa Hasil
+
+<p align="justify">Jalankan seluruh skrip SQL ke server YugabyteDB menggunakan <code>ysqlsh</code> pada host <code>127.0.0.1</code>, port <code>5433</code>, dan user <code>yugabyte</code>. Skrip dijalankan secara berurutan, dimulai dari pembuatan database hingga query verifikasi.</p>
 
 ```bash
 ysqlsh -h 127.0.0.1 -p 5433 -U yugabyte -f sql/01_create_database.sql
@@ -299,30 +455,83 @@ ysqlsh -h 127.0.0.1 -p 5433 -U yugabyte -d ybu_demo -f sql/03_insert_data.sql
 ysqlsh -h 127.0.0.1 -p 5433 -U yugabyte -d ybu_demo -f sql/04_verification_queries.sql
 ```
 
-<img src="images/20_Hasil_Cluster.png" width="700">
+<p align="justify">Setelah seluruh skrip dijalankan, periksa klaster pada konsol YugabyteDB Managed. Klaster <code>cluster-1</code> berstatus aktif dengan engine PostgreSQL, satu branch, satu endpoint, serta region <code>us-west-2</code>.</p>
 
-<img src="images/21_Hasil_Cluster.png" width="700">
+<p align="center">
+  <img src="images/20_Hasil_Cluster.png" width="700" alt="Daftar klaster pada konsol YugabyteDB Managed">
+  <br>
+  <em>Gambar 20. Daftar klaster pada konsol YugabyteDB Managed.</em>
+</p>
 
-<img src="images/22_Cek_Status.png" width="700">
+<p align="center">
+  <img src="images/21_Hasil_Cluster.png" width="700" alt="Detail klaster cluster-1 dengan penyedia AWS dan region us-west-2">
+  <br>
+  <em>Gambar 21. Detail klaster <code>cluster-1</code> dengan penyedia AWS dan region <code>us-west-2</code>.</em>
+</p>
+
+<p align="justify">Halaman <strong>Tasks</strong> menunjukkan bahwa proses <em>Create cluster</em> dan <em>Provision compute</em> telah berhasil (<em>Succeeded</em>).</p>
+
+<p align="center">
+  <img src="images/22_Cek_Status.png" width="700" alt="Status tugas pembuatan klaster berhasil">
+  <br>
+  <em>Gambar 22. Status tugas pembuatan klaster berhasil.</em>
+</p>
 
 ---
 
-Hentikan node
+<a id="lab-8"></a>
+
+### Lab 8 — Menghentikan Node
+
+<p align="justify">Setelah seluruh pengujian selesai, hentikan node YugabyteDB lokal agar sumber daya tidak terus digunakan.</p>
 
 ```bash
 yugabyted stop --base_dir=${HOME}/var/node1
 ```
 
-<img src="images/23_Menghentikan_Node.png" width="700">
+<p align="center">
+  <img src="images/23_Menghentikan_Node.png" width="700" alt="Node YugabyteDB dihentikan">
+  <br>
+  <em>Gambar 23. Node YugabyteDB dihentikan.</em>
+</p>
 
 ---
 
-## 🗒️ Link Certificate
+<a id="sertifikat"></a>
 
-<img src="images/24_Certificate.png" width="700">
+## 🏅 Sertifikat
 
-<img src="images/25_Certficate.png" width="700">
+<p align="justify">Setelah seluruh rangkaian praktik dan ujian diselesaikan, sertifikat dapat diakses melalui halaman <strong>My Certificates</strong> pada akun YugabyteDB University. Sertifikat yang diperoleh adalah <strong>Practitioner: Introduction to Distributed SQL</strong>, diterbitkan pada 4 Desember 2026 dan berlaku hingga 3 Desember 2028.</p>
 
-<img src="images/26_Credential_Verification.png" width="700">
+<p align="center">
+  <img src="images/24_Certificate.png" width="700" alt="Halaman My Certificates pada YugabyteDB University">
+  <br>
+  <em>Gambar 24. Halaman <strong>My Certificates</strong> pada YugabyteDB University.</em>
+</p>
 
-LinkedIn: https://lnkd.in/p/gujwQ8CT
+<p align="center">
+  <img src="images/25_Certificate.png" width="700" alt="Sertifikat Practitioner Introduction to Distributed SQL">
+  <br>
+  <em>Gambar 25. Sertifikat <strong>Practitioner: Introduction to Distributed SQL</strong>.</em>
+</p>
+
+<p align="justify">Kredensial dapat diverifikasi melalui Accredible. Halaman verifikasi menegaskan bahwa sertifikat diterbitkan oleh Yugabyte University, pemilik kredensial telah terverifikasi, dan status kredensial dinyatakan <strong>VERIFIED</strong>.</p>
+
+<p align="center">
+  <img src="images/26_Credential_Verification.png" width="700" alt="Verifikasi kredensial pada Accredible">
+  <br>
+  <em>Gambar 26. Verifikasi kredensial pada Accredible.</em>
+</p>
+
+### Tautan Kredensial
+
+- **Verifikasi kredensial:** [credential.net](https://credential.net/57959018-9a35-462f-b2d2-ad57e2bfc53a)
+- **LinkedIn:** [https://lnkd.in/p/gujwQ8CT](https://lnkd.in/p/gujwQ8CT)
+
+---
+
+<a id="kesimpulan"></a>
+
+## ✅ Kesimpulan
+
+<p align="justify">Melalui sertifikasi ini, praktik pembuatan klaster distributed SQL berhasil diselesaikan. Klaster <code>cluster-1</code> berhasil dibuat pada YugabyteDB Managed dengan penyedia AWS, sementara node lokal dijalankan menggunakan <code>yugabyted</code>. Database <code>ybu_demo</code> beserta empat tabel (<code>tbl_products</code>, <code>tbl_users</code>, <code>tbl_orders</code>, dan <code>tbl_reviews</code>) berhasil dibuat dan diisi dengan data sampel. Seluruh skrip berjalan melalui <code>ysqlsh</code>, dan hasil verifikasi menunjukkan data tersimpan dengan baik. Dengan demikian, tujuan pembelajaran untuk memahami alur dasar Distributed SQL menggunakan YugabyteDB telah tercapai.</p>
