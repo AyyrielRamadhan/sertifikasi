@@ -6,15 +6,13 @@
 
 ---
 
-## ⏩ Pembahasan
+## ⏩ Langkah-Langkah Sertifikasi
 
 ### 1. LAB 1: Buat Klaster YugabyteDB Managed
 
 Kunjungi https://cloud.yugabyte.com/signup di tab browser baru.
 
 <img src="images/01_Daftar_Akun.png" width="700">
-
-#### Pembahasan
 
 Jika sudah memiliki akun klik Log in, namun jika belum bisa membuat akun terlebih dahulu dengan memilih tiga menu pilihan login yaitu menggunakan akun LinkedIn, Github, dan Google atau bisa juga dengan memasukan email dan password untuk mendaftarkan akun.
 
@@ -26,15 +24,11 @@ Pada Getting Started, pilih Create a free cluster untuk membuat Cluster wizard.
 
 <img src="images/02_Buat_Kluster.png" width="700">
 
-#### Pembahasan
-
 ---
 
 Pertama, pilih YugabyteDB Managed Free, lalu di bilah bawah, pilih Berikutnya.
 
 <img src="images/03_Buat_Kluster.png" width="700">
-
-#### Pembahasan
 
 ---
 
@@ -42,15 +36,11 @@ Pilih penyedia AWS atau GCP . Karena disini menggunakan penyedia AWS error jadi 
 
 <img src="images/04_Pilih_Penyedia.png" width="700">
 
-#### Pembahasan
-
 ---
 
 Pilih wilayah yang dekat dengan Anda, lalu pilih Berikutnya
 
 <img src="images/05_Pilih_Wilayah.png" width="700">
-
-#### Pembahasan
 
 ---
 
@@ -58,15 +48,11 @@ Pilih kredensial default atau atur kredensial Anda sendiri yang akan Anda gunaka
 
 <img src="images/06_Pilih_Kredensial.png" width="700">
 
-#### Pembahasan
-
 ---
 
 Pilih Unduh kredensial dan simpan kredensial Anda di lokasi yang aman dan pilih Create Cluster
 
 <img src="images/07_Unduh_Kredensial.png" width="700">
-
-#### Pembahasan
 
 ---
 
@@ -74,15 +60,11 @@ Kemudian akan muncul Detail Klaster yang telah dibuat
 
 <img src="images/08_Create_Cluster.png" width="700">
 
-#### Pembahasan
-
 ---
 
 Unduh file kredensial klaster seperti cluster-1 credentials.txt
 
 <img src="images/09_Install_CA_Certificate.png" width="700">
-
-#### Pembahasan
 
 ---
 
@@ -97,8 +79,6 @@ yugabyted start --base_dir=${HOME}/var/node1 --advertise_address=127.0.0.1
 
 <img src="images/10_Menyalakan_Server.png" width="700">
 
-#### Pembahasan
-
 ---
 
 Cek status
@@ -109,8 +89,6 @@ yugabyted status --base_dir=${HOME}/var/node1
 
 <img src="images/11_Cek_Status.png" width="700">
 
-#### Pembahasan
-
 ---
 
 Membuat File Skrip SQL
@@ -120,8 +98,6 @@ cd /mnt/c/Users/LENOVO/Desktop/Praktik10
 ```
 
 <img src="images/12_Buat_File_Skrip_SQL.png" width="700">
-
-#### Pembahasan
 
 ---
 
@@ -136,8 +112,6 @@ EOF
 ```
 
 <img src="images/13_Buat_Basis_Data.png" width="700">
-
-#### Pembahasan
 
 ---
 
@@ -201,8 +175,6 @@ EOF
 
 <img src="images/14_Buat_Empat_Tabel.png" width="700">
 
-#### Pembahasan
-
 ---
 
 Masukkan data ke **tbl_products**
@@ -226,8 +198,6 @@ INSERT INTO tbl_products (id, category, created_at, ean, price, rating, title, v
 ```
 
 <img src="images/15_TBL_PRODUCTS.png" width="700">
-
-#### Pembahasan
 
 ---
 
@@ -253,8 +223,6 @@ INSERT INTO tbl_users (created_at,source,name,city,birth_date,latitude,zip,passw
 
 <img src="images/16_TBL_USERS.png" width="700">
 
-#### Pembahasan
-
 ---
 
 Masukkan data ke **tbl_orders**
@@ -278,8 +246,6 @@ INSERT INTO tbl_orders (id,created_at,discount,product_id,quantity,subtotal,tax,
 ```
 
 <img src="images/17_TBL_ORDERS.png" width="700">
-
-#### Pembahasan
 
 ---
 
@@ -305,8 +271,6 @@ INSERT INTO tbl_reviews (id,body,created_at,product_id,rating,reviewer) VALUES (
 
 <img src="images/18_TBL_REVIEWS.png" width="700">
 
-#### Pembahasan
-
 ---
 
 Jalankan Query dan Verifikasi Hasil
@@ -323,8 +287,6 @@ EOF
 ```
 
 <img src="images/19_Jalankan_Query.png" width="700">
-
-#### Pembahasan
 
 ---
 
@@ -343,8 +305,6 @@ ysqlsh -h 127.0.0.1 -p 5433 -U yugabyte -d ybu_demo -f sql/04_verification_queri
 
 <img src="images/22_Cek_Status.png" width="700">
 
-#### Pembahasan
-
 ---
 
 Hentikan node
@@ -354,8 +314,6 @@ yugabyted stop --base_dir=${HOME}/var/node1
 ```
 
 <img src="images/23_Menghentikan_Node.png" width="700">
-
-#### Pembahasan
 
 ---
 
