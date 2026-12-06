@@ -91,6 +91,20 @@
       <p><a href="03/README.md"><strong>Baca Laporan Lengkap &rarr;</strong></a></p>
     </td>
   </tr>
+  <tr>
+    <td width="250" align="center" valign="middle">
+      <a href="04/README.md">
+        <img src="04/images/02_Certificate.png" width="220" alt="Sertifikat Practitioner: Basics of Distributed SQL Exam">
+      </a>
+    </td>
+    <td valign="middle">
+      <h3>Basic of Distributed SQL (EXAM)</h3>
+      <p><strong>YugabyteDB University</strong> &middot; Level <strong>Practitioner</strong></p>
+      <p align="justify">Sertifikasi berbasis ujian dengan 20 soal dan ambang kelulusan 80%. Peserta memperoleh skor 95% (19 dari 20 soal benar), mencakup konsep distributed SQL, sharding, network partition, serta posisi YugabyteDB terhadap CAP theorem.</p>
+      <p>📅 <strong>6 Desember 2026</strong> &ndash; <strong>5 Desember 2028</strong></p>
+      <p><a href="04/README.md"><strong>Baca Laporan Lengkap &rarr;</strong></a></p>
+    </td>
+  </tr>
 </table>
 
 ---

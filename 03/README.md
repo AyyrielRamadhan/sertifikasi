@@ -4,15 +4,15 @@
 
 ## 📋 Informasi Sertifikasi
 
-| Komponen       | Keterangan                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------------- |
-| Peserta        | Muhammad Rezky Ayyriel Ramadhan                                                             |
-| Penyelenggara  | YugabyteDB University                                                                       |
-| Topik          | YugabyteDB Managed Basics                                                                   |
-| Level          | Practitioner                                                                                |
-| Tanggal terbit | 6 Desember 2026                                                                             |
-| Berlaku hingga | 5 Desember 2028                                                                             |
-| ID Kredensial  | `770a39af-5727-401d-9c3f-37728e1b6628`                                                      |
+| Komponen       | Keterangan                                                                                     |
+| -------------- | ---------------------------------------------------------------------------------------------- |
+| Peserta        | Muhammad Rezky Ayyriel Ramadhan                                                                |
+| Penyelenggara  | YugabyteDB University                                                                          |
+| Topik          | YugabyteDB Managed Basics                                                                      |
+| Level          | Practitioner                                                                                   |
+| Tanggal terbit | 6 Desember 2026                                                                                |
+| Berlaku hingga | 5 Desember 2028                                                                                |
+| ID Kredensial  | `770a39af-5727-401d-9c3f-37728e1b6628`                                                         |
 | Verifikasi     | [credential.net](https://www.credential.net/770a39af-5727-401d-9c3f-37728e1b6628#acc.yvznVTF1) |
 
 ---
@@ -67,7 +67,6 @@ Prasyarat yang perlu disiapkan:
 7. [Lab 7 — Verifikasi dan Kompatibilitas PostgreSQL](#lab-7)
 8. [Sertifikat](#sertifikat)
 9. [Kesimpulan](#kesimpulan)
-10. [Referensi](#referensi)
 
 ---
 
@@ -79,12 +78,12 @@ Prasyarat yang perlu disiapkan:
 
 <p align="justify">Masuk ke <a href="https://cloud.yugabyte.com">cloud.yugabyte.com</a>, lalu pada halaman <strong>Getting Started</strong> pilih <strong>Create a free cluster</strong>. Ikuti wizard pembuatan klaster dengan pengaturan berikut.</p>
 
-| Pengaturan     | Nilai                        |
-| -------------- | ---------------------------- |
-| Jenis klaster  | YugabyteDB Managed Free      |
-| Penyedia cloud | AWS                          |
-| Nama klaster   | `cluster-1`                  |
-| Region         | `us-west-2` (atau terdekat)  |
+| Pengaturan     | Nilai                       |
+| -------------- | --------------------------- |
+| Jenis klaster  | YugabyteDB Managed Free     |
+| Penyedia cloud | AWS                         |
+| Nama klaster   | `cluster-1`                 |
+| Region         | `us-west-2` (atau terdekat) |
 
 <p align="justify">Setelah memilih jenis klaster dan penyedia, pilih region, lalu atur kredensial database. Gunakan kredensial default atau tentukan sendiri, kemudian pilih <strong>Download credentials</strong> dan simpan file <code>cluster-1 credentials.txt</code>. Terakhir, pilih <strong>Create Cluster</strong> dan tunggu hingga status klaster menjadi <strong>Active</strong>.</p>
 
@@ -150,21 +149,21 @@ SELECT current_database();
 
 <p align="justify">Pada panel kiri pgAdmin, klik kanan <strong>Servers → Register → Server</strong>, lalu isi tab <strong>General</strong> dan <strong>Connection</strong> sebagai berikut.</p>
 
-| Tab        | Isian                                                                 |
-| ---------- | --------------------------------------------------------------------- |
-| General    | Name: `YugabyteDB Managed`                                            |
+| Tab        | Isian                                                                          |
+| ---------- | ------------------------------------------------------------------------------ |
+| General    | Name: `YugabyteDB Managed`                                                     |
 | Connection | Host: hostname klaster dari halaman <strong>Settings → Infrastructure</strong> |
-| Connection | Port: `5433`                                                          |
-| Connection | Maintenance database: `yugabyte`                                       |
-| Connection | Username: `admin`                                                     |
-| Connection | Password: password dari file `cluster-1 credentials.txt`              |
+| Connection | Port: `5433`                                                                   |
+| Connection | Maintenance database: `yugabyte`                                               |
+| Connection | Username: `admin`                                                              |
+| Connection | Password: password dari file `cluster-1 credentials.txt`                       |
 
 <p align="justify">Selanjutnya buka tab <strong>SSL</strong> dan atur:</p>
 
-| Isian             | Nilai                              |
-| ----------------- | ---------------------------------- |
-| SSL mode          | `verify-full`                      |
-| Root certificate  | path ke file `root.crt`            |
+| Isian            | Nilai                   |
+| ---------------- | ----------------------- |
+| SSL mode         | `verify-full`           |
+| Root certificate | path ke file `root.crt` |
 
 <p align="justify">Pilih <strong>Save</strong>. Jika koneksi berhasil, server akan muncul di panel kiri dan daftar database dapat diperluas. Bila koneksi gagal, periksa kembali <em>IP allow list</em>, hostname, password, dan path CA certificate.</p>
 
@@ -265,17 +264,3 @@ SELECT version();
 ## ✅ Kesimpulan
 
 <p align="justify">Melalui sertifikasi ini, praktik pengelolaan database terkelola menggunakan YugabyteDB Managed berhasil diselesaikan. Klaster <code>cluster-1</code> dibuat pada penyedia AWS, akses jaringan diatur melalui <em>IP allow list</em>, dan CA certificate digunakan untuk koneksi TLS. Database <code>ybdemo</code> berhasil dibuat melalui YugabyteDB Managed Shell, kemudian pgAdmin 4 digunakan untuk terhubung dan menjalankan SQL script pembuatan tabel <code>products</code> beserta data sampel. Verifikasi melalui <code>count(*)</code>, <code>version()</code>, <code>\dt</code>, dan <code>\d products</code> menunjukkan bahwa data tersimpan dengan baik dan YSQL kompatibel dengan PostgreSQL. Dengan demikian, tujuan pembelajaran YugabyteDB Managed Basics telah tercapai.</p>
-
----
-
-<a id="referensi"></a>
-
-## 📚 Referensi
-
-- [YugabyteDB Managed Basics — YugabyteDB University](https://university.yugabyte.com/courses/yugabytedb-managed-basics)
-- [Connect using Cloud Shell](https://docs.yugabyte.com/stable/yugabyte-cloud/cloud-connect/connect-cloud-shell/)
-- [Connect via client shells](https://docs.yugabyte.com/stable/yugabyte-cloud/cloud-connect/connect-client-shell/)
-- [Use pgAdmin with YugabyteDB YSQL](https://docs.yugabyte.com/stable/integrations/tools/pgadmin/)
-- [GUI clients](https://docs.yugabyte.com/stable/integrations/tools/)
-
-<p align="justify"><em>Catatan: langkah-langkah disusun berdasarkan silabus publik kursus dan dokumentasi resmi Yugabyte. Nilai seperti hostname, password, dan path CA certificate perlu disesuaikan dengan klaster masing-masing.</em></p>
