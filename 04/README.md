@@ -4,15 +4,15 @@
 
 ## 📋 Informasi Sertifikasi
 
-| Komponen       | Keterangan                                                                                                   |
-| -------------- | ------------------------------------------------------------------------------------------------------------ |
-| Peserta        | Muhammad Rezky Ayyriel Ramadhan                                                                              |
-| Penyelenggara  | YugabyteDB University                                                                                        |
-| Topik          | Basic of Distributed SQL (EXAM)                                                                              |
-| Level          | Practitioner                                                                                                 |
-| Tanggal terbit | 6 Desember 2026                                                                                              |
-| Berlaku hingga | 5 Desember 2028                                                                                              |
-| ID Kredensial  | `452bc846-5081-4f8c-9325-cecdf342887d`                                                                       |
+| Komponen       | Keterangan                                                                                                       |
+| -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Peserta        | Muhammad Rezky Ayyriel Ramadhan                                                                                  |
+| Penyelenggara  | YugabyteDB University                                                                                            |
+| Topik          | Basic of Distributed SQL (EXAM)                                                                                  |
+| Level          | Practitioner                                                                                                     |
+| Tanggal terbit | 6 Desember 2026                                                                                                  |
+| Berlaku hingga | 5 Desember 2028                                                                                                  |
+| ID Kredensial  | `452bc846-5081-4f8c-9325-cecdf342887d`                                                                           |
 | Verifikasi     | [certificates.yugabyte.com](https://certificates.yugabyte.com/452bc846-5081-4f8c-9325-cecdf342887d#acc.LPcaT6dy) |
 
 ---
@@ -57,7 +57,6 @@ Setelah menyelesaikan ujian ini, peserta mampu:
 2. [Sertifikat](#sertifikat)
 3. [Verifikasi Kredensial](#verifikasi)
 4. [Kesimpulan](#kesimpulan)
-5. [Referensi](#referensi)
 
 ---
 
@@ -67,13 +66,13 @@ Setelah menyelesaikan ujian ini, peserta mampu:
 
 <p align="justify">Ujian dikerjakan secara daring melalui halaman <strong>Exam</strong> pada YugabyteDB University. Hasil ujian menampilkan pesan <em>“Good job! You passed this quiz”</em> dengan rincian sebagai berikut.</p>
 
-| Komponen           | Hasil                          |
-| ------------------ | ------------------------------ |
-| Jumlah soal        | 20 soal                        |
-| Jawaban benar      | 19 soal                        |
-| Skor               | 95%                            |
-| Ambang kelulusan   | 80%                            |
-| Status             | Lulus                          |
+| Komponen         | Hasil   |
+| ---------------- | ------- |
+| Jumlah soal      | 20 soal |
+| Jawaban benar    | 19 soal |
+| Skor             | 95%     |
+| Ambang kelulusan | 80%     |
+| Status           | Lulus   |
 
 <p align="center">
   <img src="images/01_Point_Exam.png" width="700" alt="Hasil ujian Basic of Distributed SQL dengan skor 95%">
@@ -121,13 +120,3 @@ Setelah menyelesaikan ujian ini, peserta mampu:
 ## ✅ Kesimpulan
 
 <p align="justify">Sertifikasi <strong>Basic of Distributed SQL (EXAM)</strong> berhasil diselesaikan dengan skor <strong>95%</strong>, yaitu 19 jawaban benar dari 20 soal pada ambang kelulusan 80%. Ujian ini menguji pemahaman konsep dasar sistem distributed SQL, mulai dari karakteristik sistem terdistribusi, konsep <em>sharding</em>, dampak <em>network partition</em>, hingga posisi YugabyteDB terhadap CAP theorem. Kredensial yang diterbitkan Yugabyte University berlaku hingga 5 Desember 2028 dan telah diverifikasi melalui Accredible, sehingga kompetensi dasar seputar distributed SQL dan YugabyteDB dapat dinyatakan tercapai.</p>
-
----
-
-<a id="referensi"></a>
-
-## 📚 Referensi
-
-- [YugabyteDB University](https://university.yugabyte.com)
-- [Accredible — Verifikasi Kredensial](https://certificates.yugabyte.com/452bc846-5081-4f8c-9325-cecdf342887d#acc.LPcaT6dy)
-- [YugabyteDB Documentation](https://docs.yugabyte.com)
