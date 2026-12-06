@@ -502,7 +502,7 @@ yugabyted stop --base_dir=${HOME}/var/node1
 
 ## 🏅 Sertifikat
 
-<p align="justify">Setelah seluruh rangkaian praktik dan ujian diselesaikan, sertifikat dapat diakses melalui halaman <strong>My Certificates</strong> pada akun YugabyteDB University. Sertifikat yang diperoleh adalah <strong>Practitioner: Introduction to YugabyteDB</strong>, diterbitkan pada 4 Desember 2026 dan berlaku hingga 3 Desember 2028.</p>
+<p align="justify">Setelah seluruh rangkaian praktik dan ujian diselesaikan, sertifikat dapat diakses melalui halaman <strong>My Certificates</strong> pada akun YugabyteDB University. Sertifikat yang diperoleh adalah <strong>Practitioner: Introduction to YugabyteDB</strong>, diterbitkan pada 6 Desember 2026 dan berlaku hingga 5 Desember 2028.</p>
 
 <p align="center">
   <img src="images/24_Certificate.png" width="700" alt="Sertifikat Practitioner Introduction to YugabyteDB">
