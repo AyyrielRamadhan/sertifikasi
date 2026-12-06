@@ -1,6 +1,6 @@
-# Sertifikat 01 — Introduction to Distributed SQL
+# Sertifikat 02 — Introduction to YugabyteDB
 
-<p align="justify">Laporan ini mendokumentasikan proses penyelesaian sertifikasi <strong>Introduction to Distributed SQL</strong> dari <strong>YugabyteDB University</strong>. Praktik mencakup pembuatan klaster YugabyteDB Managed, penyiapan node YugabyteDB lokal, pembuatan database dan tabel, pengisian data sampel, hingga verifikasi hasil melalui <code>ysqlsh</code>.</p>
+<p align="justify">Laporan ini mendokumentasikan proses penyelesaian sertifikasi <strong>Introduction to YugabyteDB</strong> dari <strong>YugabyteDB University</strong>. Praktik sama seperti sertifikasi pada sertifikasi 01 yang mencakup pembuatan klaster YugabyteDB Managed, penyiapan node YugabyteDB lokal, pembuatan database dan tabel, pengisian data sampel, hingga verifikasi hasil melalui <code>ysqlsh</code>.</p>
 
 ## 📋 Informasi Sertifikasi
 
@@ -501,12 +501,12 @@ yugabyted stop --base_dir=${HOME}/var/node1
 
 ## 🏅 Sertifikat
 
-<p align="justify">Setelah seluruh rangkaian praktik dan ujian diselesaikan, sertifikat dapat diakses melalui halaman <strong>My Certificates</strong> pada akun YugabyteDB University. Sertifikat yang diperoleh adalah <strong>Practitioner: Introduction to Distributed SQL</strong>, diterbitkan pada 4 Desember 2026 dan berlaku hingga 3 Desember 2028.</p>
+<p align="justify">Setelah seluruh rangkaian praktik dan ujian diselesaikan, sertifikat dapat diakses melalui halaman <strong>My Certificates</strong> pada akun YugabyteDB University. Sertifikat yang diperoleh adalah <strong>Practitioner: Introduction to YugabyteDB</strong>, diterbitkan pada 4 Desember 2026 dan berlaku hingga 3 Desember 2028.</p>
 
 <p align="center">
-  <img src="images/24_Certificate.png" width="700" alt="Sertifikat Practitioner Introduction to Distributed SQL">
+  <img src="images/24_Certificate.png" width="700" alt="Sertifikat Practitioner Introduction to YugabyteDB">
   <br>
-  <em>Gambar 24. Sertifikat <strong>Practitioner: Introduction to Distributed SQL</strong>.</em>
+  <em>Gambar 24. Sertifikat <strong>Practitioner: Introduction to YugabyteDB</strong>.</em>
 </p>
 
 <p align="justify">Kredensial dapat diverifikasi melalui Accredible. Halaman verifikasi menegaskan bahwa sertifikat diterbitkan oleh Yugabyte University, pemilik kredensial telah terverifikasi, dan status kredensial dinyatakan <strong>VERIFIED</strong>.</p>
