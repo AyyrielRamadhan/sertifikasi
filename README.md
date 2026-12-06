@@ -80,29 +80,13 @@
 
 ---
 
-## 📂 Struktur Repositori
-
-```text
-sertifikasi/
-├── README.md          # Halaman depan & portofolio
-├── assets/
-│   └── banner.svg     # Banner halaman depan
-└── 01/
-    ├── README.md      # Laporan Sertifikat 01
-    └── images/        # Dokumentasi gambar praktik
-```
-
----
-
 ## 📫 Kontak
 
 <p align="center">
-  <a href="https://github.com/AyyrielRamadhan"><img src="https://img.shields.io/badge/GitHub-username-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub"></a>
-  <a href="https://www.linkedin.com/in/muhammadrezkyayyrielramadhan"><img src="https://img.shields.io/badge/LinkedIn-username-0A66C2?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn"></a>
-  <a href="mailto:muhammad.rezky25@students.utdi.ac.id"><img src="https://img.shields.io/badge/Email-email%40example.com-EA4335?style=for-the-badge&amp;logo=gmail&amp;logoColor=white" alt="Email"></a>
+  <a href="https://github.com/AyyrielRamadhan"><img src="https://img.shields.io/badge/GitHub-AyyrielRamadhan-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub"></a>
+  <a href="https://www.linkedin.com/in/muhammadrezkyayyrielramadhan"><img src="https://img.shields.io/badge/LinkedIn-muhammadrezkyayyrielramadhan-0A66C2?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn"></a>
+  <a href="mailto:muhammad.rezky25@students.utdi.ac.id"><img src="https://img.shields.io/badge/Email-muhammad.rezky25@students.utdi.ac.id-EA4335?style=for-the-badge&amp;logo=gmail&amp;logoColor=white" alt="Email"></a>
 </p>
-
-> 💡 **Catatan:** ganti `username` pada tautan GitHub/LinkedIn dan `email@example.com` dengan data kontak Anda yang sebenarnya.
 
 ---
 
