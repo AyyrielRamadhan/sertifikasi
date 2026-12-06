@@ -8,12 +8,12 @@
 | -------------- | ----------------------------------------------------------------------------- |
 | Peserta        | Muhammad Rezky Ayyriel Ramadhan                                               |
 | Penyelenggara  | YugabyteDB University                                                         |
-| Topik          | Introduction to Distributed SQL                                               |
+| Topik          | Introduction to YugabyteDB                                                    |
 | Level          | Practitioner                                                                  |
-| Tanggal terbit | 4 Desember 2026                                                               |
-| Berlaku hingga | 3 Desember 2028                                                               |
-| ID Kredensial  | `57959018-9a35-462f-b2d2-ad57e2bfc53a`                                        |
-| Verifikasi     | [credential.net](https://credential.net/57959018-9a35-462f-b2d2-ad57e2bfc53a) |
+| Tanggal terbit | 6 Desember 2026                                                               |
+| Berlaku hingga | 5 Desember 2028                                                               |
+| ID Kredensial  | `1edaf42d-cdb7-408e-bff9-60911d599860`                                        |
+| Verifikasi     | [credential.net](https://credential.net/1edaf42d-cdb7-408e-bff9-60911d599860) |
 
 ---
 
@@ -152,12 +152,12 @@ Prasyarat yang perlu disiapkan:
   <em>Gambar 8. Halaman detail klaster yang berhasil dibuat.</em>
 </p>
 
-<p align="justify">Unduh file kredensial klaster, misalnya <code>cluster-1 credentials.txt</code>, dan simpan file tersebut dengan aman.</p>
+<p align="justify">Setelah klaster dibuat, buka dialog <strong>Connect to 'rw'</strong> pada halaman klaster, lalu unduh <em>CA certificate</em> yang diperlukan agar koneksi dapat menggunakan <code>sslmode=verify-full</code>. Simpan file CA tersebut bersama file kredensial klaster, misalnya <code>cluster-1 credentials.txt</code>, pada lokasi yang aman.</p>
 
 <p align="center">
-  <img src="images/09_Install_CA_Certificate.png" width="700" alt="Unduhan file kredensial cluster-1">
+  <img src="images/09_Install_CA_Certificate.png" width="700" alt="Dialog Connect to 'rw' dengan tombol Download CA Cert dan contoh perintah koneksi">
   <br>
-  <em>Gambar 9. Unduhan file kredensial <code>cluster-1 credentials.txt</code>.</em>
+  <em>Gambar 9. Dialog <strong>Connect to 'rw'</strong> dengan tombol <strong>Download CA Cert</strong> dan contoh perintah koneksi.</em>
 </p>
 
 ---
@@ -203,6 +203,7 @@ yugabyted status --base_dir=${HOME}/var/node1
 
 ```bash
 cd /mnt/c/Users/LENOVO/Desktop/Praktik10
+mkdir -p sql
 ```
 
 <p align="center">
@@ -308,6 +309,7 @@ EOF
 <p align="justify">Masukkan 15 baris data ke tabel <code>tbl_products</code> sebagai berikut.</p>
 
 ```bash
+cat << 'EOF' > sql/03_insert_data.sql
 INSERT INTO tbl_products (id, category, created_at, ean, price, rating, title, vendor) VALUES (1,'Gizmo','2017-07-19T19:44:56.582Z',1018947080336,29.463261130679875,4.6,'Rustic Paper Wallet','Swaniawski, Casper and Hilll');
 INSERT INTO tbl_products (id, category, created_at, ean, price, rating, title, vendor) VALUES (2,'Doohickey','2019-04-11T08:49:35.932Z',7663515285824,70.07989613071763,0.0,'Small Marble Shoes','Balistreri-Ankunding');
 INSERT INTO tbl_products (id, category, created_at, ean, price, rating, title, vendor) VALUES (3,'Doohickey','2018-09-08T22:03:20.239Z',4966277046676,35.38874881539054,4.0,'Synergistic Granite Chair','Murray, Watsica and Wunsch');
@@ -323,6 +325,7 @@ INSERT INTO tbl_products (id, category, created_at, ean, price, rating, title, v
 INSERT INTO tbl_products (id, category, created_at, ean, price, rating, title, vendor) VALUES (13,'Gizmo','2016-05-24T23:09:46.392Z',0399569209871,75.086169270371,0.0,'Synergistic Steel Chair','Mr. Tanya Stracke and Sons');
 INSERT INTO tbl_products (id, category, created_at, ean, price, rating, title, vendor) VALUES (14,'Widget','2017-12-31T14:41:56.870Z',8833419218504,25.0987635271891,4.0,'Awesome Concrete Shoes','McClure-Lockman');
 INSERT INTO tbl_products (id, category, created_at, ean, price, rating, title, vendor) VALUES (15,'Widget','2016-09-08T14:42:57.264Z',5881647583898,25.0987635271891,4.0,'Aerodynamic Paper Computer','Friesen-Anderson');
+EOF
 ```
 
 <p align="center">
@@ -336,6 +339,7 @@ INSERT INTO tbl_products (id, category, created_at, ean, price, rating, title, v
 <p align="justify">Tambahkan 15 baris data ke tabel <code>tbl_users</code>.</p>
 
 ```bash
+cat << 'EOF' >> sql/03_insert_data.sql
 INSERT INTO tbl_users (created_at,source,name,city,birth_date,latitude,zip,password,id,longitude,address,state,email) VALUES ('2017-10-07T01:34:35.462Z','Twitter','Hudson Borer','Wood River','1986-12-12',40.71314890000001,68883,'ccca881f-3e4b-4e5c-8336-354103604af6',1,-98.5259864,'9611-9809 West Rosedale Road','NE','borer-hudson@yahoo.com');
 INSERT INTO tbl_users (created_at,source,name,city,birth_date,latitude,zip,password,id,longitude,address,state,email) VALUES ('2018-04-09T12:10:05.167Z','Affiliate','Domenica Williamson','Searsboro','1967-06-10',41.5813224,50242,'eafc45bf-cf8e-4c96-ab35-ce44d0021597',2,-92.6991321,'101 4th Street','IA','williamson-domenica@yahoo.com');
 INSERT INTO tbl_users (created_at,source,name,city,birth_date,latitude,zip,password,id,longitude,address,state,email) VALUES ('2017-06-27T06:06:20.625Z','Facebook','Lina Heaney','Sandstone','1961-12-18',46.11973039999999,55072,'36f67891-34e5-4439-a8a4-2d9246775ff8',3,-92.8416108,'29494 Anderson Drive','MN','lina.heaney@yahoo.com');
@@ -351,6 +355,7 @@ INSERT INTO tbl_users (created_at,source,name,city,birth_date,latitude,zip,passw
 INSERT INTO tbl_users (created_at,source,name,city,birth_date,latitude,zip,password,id,longitude,address,state,email) VALUES ('2017-09-21T16:21:06.408Z','Facebook','Mustafa Thiel','Santa Ysabel','1963-07-20',33.08172,92070,'bb85c7fa-4314-4e41-a060-7d0159f16931',13,-116.661853,'2993 Hoskings Ranch Road','CA','mustafa.thiel@hotmail.com');
 INSERT INTO tbl_users (created_at,source,name,city,birth_date,latitude,zip,password,id,longitude,address,state,email) VALUES ('2018-06-17T23:29:39.271Z','Facebook','Lavonne Senger','Chico','1963-09-22',39.6485802,95928,'8beebcc9-a376-447a-812f-7544fdc52ec7',14,-121.9343322,'3964 Chico River Road','CA','senger.lavonne@yahoo.com');
 INSERT INTO tbl_users (created_at,source,name,city,birth_date,latitude,zip,password,id,longitude,address,state,email) VALUES ('2018-12-20T17:50:32.296Z','Twitter','Bertrand Romaguera','El Paso','2000-02-14',35.1080351,72045,'2734ae7a-aa25-4907-9d2e-a6992750db60',15,-92.0101859,'258 Opal Road','AR','romaguera.bertrand@gmail.com');
+EOF
 ```
 
 <p align="center">
@@ -364,6 +369,7 @@ INSERT INTO tbl_users (created_at,source,name,city,birth_date,latitude,zip,passw
 <p align="justify">Tambahkan 15 baris data ke tabel <code>tbl_orders</code>.</p>
 
 ```bash
+cat << 'EOF' >> sql/03_insert_data.sql
 INSERT INTO tbl_orders (id,created_at,discount,product_id,quantity,subtotal,tax,total,user_id) VALUES (9,'2017-05-03T16:00:54.923Z',3.594742155259162,184,3,77.3982748679465,4.26,81.6742695904106,1);
 INSERT INTO tbl_orders (id,created_at,discount,product_id,quantity,subtotal,tax,total,user_id) VALUES (13,'2019-04-06T01:04:43.973Z',2.1173410336074987,70,2,57.493003808959784,3.95,61.42339339833593,3);
 INSERT INTO tbl_orders (id,created_at,discount,product_id,quantity,subtotal,tax,total,user_id) VALUES (21,'2018-05-02T03:57:22.388Z',NULL,94,5,109.21864156655383,7.51,116.62982729669602,3);
@@ -379,6 +385,7 @@ INSERT INTO tbl_orders (id,created_at,discount,product_id,quantity,subtotal,tax,
 INSERT INTO tbl_orders (id,created_at,discount,product_id,quantity,subtotal,tax,total,user_id) VALUES (74,'2020-02-20T00:36:30.807Z',1.8457579767720553,154,1,81.87529553312261,3.28,85.41374069109672,12);
 INSERT INTO tbl_orders (id,created_at,discount,product_id,quantity,subtotal,tax,total,user_id) VALUES (75,'2017-04-10T23:33:10.082Z',NULL,13,2,75.0861692740371,3,77.95866140384386,12);
 INSERT INTO tbl_orders (id,created_at,discount,product_id,quantity,subtotal,tax,total,user_id) VALUES (76,'2016-12-19T19:40:17.782Z',NULL,185,2,26.384667225677738,1.72,28.098902628941254,15);
+EOF
 ```
 
 <p align="center">
@@ -392,6 +399,7 @@ INSERT INTO tbl_orders (id,created_at,discount,product_id,quantity,subtotal,tax,
 <p align="justify">Tambahkan 15 baris data ke tabel <code>tbl_reviews</code>.</p>
 
 ```bash
+cat << 'EOF' >> sql/03_insert_data.sql
 INSERT INTO tbl_reviews (id,body,created_at,product_id,rating,reviewer) VALUES (1,'Ad perspiciatis quis et consectetur. Laboriosam fuga voluptas ut et modi ipsum. Odio et eum numquam eos nisi. Assumenda aut magnam libero maiores nobis vel beatae officia.','2018-05-15T20:25:48.517Z',1,5,'christ');
 INSERT INTO tbl_reviews (id,body,created_at,product_id,rating,reviewer) VALUES (2,'Reprehenderit non error architecto consequatur tempore temporibus. Voluptate ut accusantium quae est. Aut sit quidem nihil maxime dolores molestias. Enim vel optio est fugiat vitae cumque ut. Maiores laborum rerum quidem voluptate rerum.','2019-08-07T13:50:33.401Z',1,4,'xavier');
 INSERT INTO tbl_reviews (id,body,created_at,product_id,rating,reviewer) VALUES (3,'In aut numquam labore fuga. Et tempora sit et mollitia aut ullam et repellat. Aliquam sint tenetur culpa eius tenetur. Molestias ipsa est ut quisquam hic necessitatibus. Molestias maiores vero nesciunt.','2018-03-30T00:28:45.192Z',1,5,'cameron.nitzsche');
@@ -407,6 +415,7 @@ INSERT INTO tbl_reviews (id,body,created_at,product_id,rating,reviewer) VALUES (
 INSERT INTO tbl_reviews (id,body,created_at,product_id,rating,reviewer) VALUES (13,'Enim consequatur voluptas temporibus iusto optio. Nihil et ea iste autem est. Accusamus sint corporis ullam.','2019-06-21T07:29:55.724Z',3,4,'gerry');
 INSERT INTO tbl_reviews (id,body,created_at,product_id,rating,reviewer) VALUES (14,'Placeat non inventore odit. Illum ullam rerum cum corrupti maiores. Nihil sequi molestias dolore explicabo doloremque nobis omnis. Saepe id voluptatem ut nemo. Commodi laborum qui amet hic rerum omnis iste.','2019-03-26T21:16:27.557Z',3,4,'lula-pouros');
 INSERT INTO tbl_reviews (id,body,created_at,product_id,rating,reviewer) VALUES (15,'Minus minima ea fugit vero consectetur. Voluptatibus dignissimos quibusdam alias quam eos deserunt maxime. Dolorem exercitationem ex nobis et esse odit accusamus voluptatum.','2019-11-30T07:00:39.059Z',3,4,'jalon.pagac');
+EOF
 ```
 
 <p align="center">
@@ -446,7 +455,7 @@ EOF
 
 ### Lab 7 — Menjalankan Seluruh Skrip dan Memeriksa Hasil
 
-<p align="justify">Jalankan seluruh skrip SQL ke server YugabyteDB menggunakan <code>ysqlsh</code> pada host <code>127.0.0.1</code>, port <code>5433</code>, dan user <code>yugabyte</code>. Skrip dijalankan secara berurutan, dimulai dari pembuatan database hingga query verifikasi.</p>
+<p align="justify">Jalankan seluruh skrip SQL ke node YugabyteDB lokal menggunakan <code>ysqlsh</code> pada host <code>127.0.0.1</code>, port <code>5433</code>, dan user <code>yugabyte</code>. Skrip dijalankan secara berurutan, dimulai dari pembuatan database hingga query verifikasi.</p>
 
 ```bash
 ysqlsh -h 127.0.0.1 -p 5433 -U yugabyte -f sql/01_create_database.sql
@@ -455,7 +464,7 @@ ysqlsh -h 127.0.0.1 -p 5433 -U yugabyte -d ybu_demo -f sql/03_insert_data.sql
 ysqlsh -h 127.0.0.1 -p 5433 -U yugabyte -d ybu_demo -f sql/04_verification_queries.sql
 ```
 
-<p align="justify">Setelah seluruh skrip dijalankan, periksa klaster pada konsol YugabyteDB Managed. Klaster <code>cluster-1</code> berstatus aktif dengan engine PostgreSQL, satu branch, satu endpoint, serta region <code>us-west-2</code>.</p>
+<p align="justify">Setelah seluruh skrip dijalankan, lakukan verifikasi terpisah pada konsol YugabyteDB Managed. Klaster <code>cluster-1</code> berstatus aktif dengan engine PostgreSQL, satu branch, satu endpoint, serta region <code>us-west-2</code>. Pemeriksaan ini memastikan klaster Managed berhasil dibuat, sedangkan skrip SQL di atas dijalankan pada node lokal. Untuk menjalankan skrip yang sama pada klaster Managed, gunakan perintah koneksi <code>psql</code> beserta CA certificate seperti pada Gambar 9.</p>
 
 <p align="center">
   <img src="images/20_Hasil_Cluster.png" width="700" alt="Daftar klaster pada konsol YugabyteDB Managed">

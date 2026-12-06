@@ -63,6 +63,20 @@
       <p><a href="01/README.md"><strong>Baca Laporan Lengkap &rarr;</strong></a></p>
     </td>
   </tr>
+  <tr>
+    <td width="250" align="center" valign="middle">
+      <a href="02/README.md">
+        <img src="02/images/24_Certificate.png" width="220" alt="Sertifikat Practitioner: Introduction to YugabyteDB">
+      </a>
+    </td>
+    <td valign="middle">
+      <h3>Introduction to YugabyteDB</h3>
+      <p><strong>YugabyteDB University</strong> &middot; Level <strong>Practitioner</strong></p>
+      <p align="justify">Sertifikasi ini membahas arsitektur dan fitur utama YugabyteDB sebagai basis data distributed SQL, dilengkapi praktik pembuatan klaster YugabyteDB Managed, penyiapan node lokal, perancangan basis data, serta pengisian dan verifikasi data menggunakan <code>ysqlsh</code>.</p>
+      <p>📅 <strong>4 Desember 2026</strong> &ndash; <strong>3 Desember 2028</strong></p>
+      <p><a href="02/README.md"><strong>Baca Laporan Lengkap &rarr;</strong></a></p>
+    </td>
+  </tr>
 </table>
 
 ---
