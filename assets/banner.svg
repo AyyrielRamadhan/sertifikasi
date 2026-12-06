@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="judul deskripsi">
+  <title id="judul">Muhammad Rezky Ayyriel Ramadhan</title>
+  <desc id="deskripsi">Banner portofolio akademik Muhammad Rezky Ayyriel Ramadhan, NIM 255410024, Kelas IF-1, Universitas Teknologi Digital Indonesia. Nama tampil dengan animasi mengetik.</desc>
+
+  <defs>
+    <linearGradient id="latar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070d1a"/>
+      <stop offset="55%" stop-color="#0d2440"/>
+      <stop offset="100%" stop-color="#0a3a5c"/>
+    </linearGradient>
+    <linearGradient id="aksen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <radialGradient id="cahaya" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="garis" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <clipPath id="ketik-nama">
+      <rect x="190" y="96" width="820" height="70">
+        <animate attributeName="width" values="0;0;820" keyTimes="0;0.1;1" dur="2.8s" begin="0s" fill="freeze"/>
+      </rect>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="340" fill="url(#latar)"/>
+  <rect width="1200" height="340" fill="url(#garis)"/>
+
+  <circle cx="1010" cy="55" r="250" fill="url(#cahaya)"/>
+  <circle cx="120" cy="330" r="190" fill="url(#cahaya)" opacity="0.45"/>
+
+  <circle cx="1070" cy="270" r="120" fill="none" stroke="#22d3ee" stroke-opacity="0.14" stroke-width="1.5"/>
+  <circle cx="1070" cy="270" r="80" fill="none" stroke="#22d3ee" stroke-opacity="0.2" stroke-width="1"/>
+  <circle cx="1070" cy="270" r="40" fill="none" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="1"/>
+
+  <g fill="#67e8f9" fill-opacity="0.55">
+    <circle cx="92" cy="76" r="3"/>
+    <circle cx="118" cy="76" r="3"/>
+    <circle cx="144" cy="76" r="3"/>
+    <circle cx="92" cy="102" r="3"/>
+    <circle cx="118" cy="102" r="3"/>
+    <circle cx="144" cy="102" r="3"/>
+  </g>
+
+  <!-- Label atas -->
+  <text x="600" y="78" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="6" fill="#67e8f9">PORTOFOLIO AKADEMIK · 2026<animate attributeName="opacity" from="0" to="1" dur="0.9s" begin="0s" fill="freeze"/><animate attributeName="letter-spacing" from="2" to="6" dur="0.9s" begin="0s" fill="freeze"/></text>
+
+  <!-- Nama: terungkap huruf demi huruf -->
+  <g clip-path="url(#ketik-nama)">
+    <text x="190" y="146" text-anchor="start" textLength="820" lengthAdjust="spacingAndGlyphs" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="700" fill="#ffffff">Muhammad Rezky Ayyriel Ramadhan</text>
+  </g>
+
+  <!-- Kursor pengetik -->
+  <rect x="1010" y="102" width="3" height="50" rx="1.5" fill="#22d3ee">
+    <animate attributeName="x" values="190;190;1010" keyTimes="0;0.1;1" dur="2.8s" begin="0s" fill="freeze"/>
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.45;0.5;0.95;1" dur="1s" begin="2.9s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Subtitle -->
+  <g>
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.72;1" dur="3.8s" begin="0s" fill="freeze"/>
+    <animateTransform attributeName="transform" type="translate" values="0 14;0 14;0 0" keyTimes="0;0.72;1" dur="3.8s" begin="0s" fill="freeze"/>
+    <text x="600" y="186" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#94a3b8">Mahasiswa Informatika · Universitas Teknologi Digital Indonesia</text>
+  </g>
+
+  <!-- Chip identitas -->
+  <g>
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.82;1" dur="3.8s" begin="0s" fill="freeze"/>
+    <animateTransform attributeName="transform" type="translate" values="0 14;0 14;0 0" keyTimes="0;0.82;1" dur="3.8s" begin="0s" fill="freeze"/>
+    <g fill="#ffffff" fill-opacity="0.06" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1">
+      <rect x="432" y="214" width="180" height="42" rx="21"/>
+      <rect x="628" y="214" width="140" height="42" rx="21"/>
+    </g>
+    <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#cbd5e1" text-anchor="middle">
+      <text x="522" y="240">NIM 255410024</text>
+      <text x="698" y="240">Kelas IF-1</text>
+    </g>
+  </g>
+
+  <rect x="0" y="336" width="1200" height="4" fill="url(#aksen)"/>
+</svg>
