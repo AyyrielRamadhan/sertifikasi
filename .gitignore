@@ -1,0 +1,4 @@
+__pycache__/
+scripts/qc/
+.DS_Store
+Thumbs.db

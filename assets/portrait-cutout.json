@@ -1,0 +1,20 @@
+{
+  "model": "isnet-general-use",
+  "matting": false,
+  "source_size": [
+    1080,
+    1075
+  ],
+  "cutout_size": [
+    941,
+    915
+  ],
+  "alpha_bbox_in_source": [
+    0,
+    162,
+    939,
+    1075
+  ],
+  "transparent_px": 435188,
+  "opaque_px": 408710
+}

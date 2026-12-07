@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Muhammad Rezky Ayyriel Ramadhan — Universitas Teknologi Digital Indonesia" width="100%">
+  <img src="assets/banner.gif" alt="Muhammad Rezky Ayyriel Ramadhan — Mahasiswa Informatika, Universitas Teknologi Digital Indonesia" width="100%">
 </p>
 
 <p align="center">

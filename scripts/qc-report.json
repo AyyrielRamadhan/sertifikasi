@@ -1,0 +1,88 @@
+{
+  "gif": {
+    "size": [
+      1080,
+      300
+    ],
+    "ratio": 3.6,
+    "frames": 47,
+    "duration_ms": 6600,
+    "fps_avg": 7.12,
+    "loop": 0,
+    "transparency_index": 8,
+    "gce_count": 47,
+    "gce_transparency_flags": [
+      1
+    ],
+    "gce_transparent_indexes": [
+      8,
+      12,
+      16,
+      24
+    ],
+    "file_kb": 1180.7,
+    "transparent_pct": 77.28,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "partial_alpha": false,
+    "frames_with_alpha0": 47,
+    "text_px_first": 378,
+    "text_px_mid": 28460,
+    "text_px_last": 372
+  },
+  "png": {
+    "size": [
+      2400,
+      666
+    ],
+    "ratio": 3.6036,
+    "transparent_pct": 71.9,
+    "opaque_pct": 18.4,
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "partial_alpha": true,
+    "min_alpha": 0,
+    "max_alpha": 255,
+    "file_kb": 390.8
+  },
+  "svg": {
+    "file_kb": 366.2,
+    "viewBox": [
+      1200.0,
+      333.0
+    ],
+    "fonts_embedded": 4,
+    "portrait_embedded": true,
+    "required_present": {
+      "HALO, MR.": true,
+      "Muhammad Rezky Ayyriel Ramadhan": true,
+      "Mahasiswa Informatika": true,
+      "Universitas Teknologi Digital Indonesia": true,
+      "255410024": true,
+      "IF-1": true
+    }
+  },
+  "text": {
+    "banned_hits": [],
+    "required_present": {
+      "HALO, MR.": true,
+      "Muhammad Rezky Ayyriel Ramadhan": true,
+      "Mahasiswa Informatika": true,
+      "Universitas Teknologi Digital Indonesia": true,
+      "255410024": true,
+      "IF-1": true
+    }
+  },
+  "checks": {
+    "pass": true,
+    "issues": []
+  }
+}
