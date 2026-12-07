@@ -105,6 +105,20 @@
       <p><a href="04/README.md"><strong>Baca Laporan Lengkap &rarr;</strong></a></p>
     </td>
   </tr>
+  <tr>
+    <td width="250" align="center" valign="middle">
+      <a href="05/README.md">
+        <img src="05/images/01_Certificate.png" width="220" alt="Sertifikat YugabyteDB Fundamentals">
+      </a>
+    </td>
+    <td valign="middle">
+      <h3>YugabyteDB Fundamentals</h3>
+      <p><strong>YugabyteDB University</strong> &middot; Level <strong>Administrator</strong></p>
+      <p align="justify">Sertifikasi ini membahas akses klaster YugabyteDB Managed dari pgAdmin lokal: pengaturan IP allow list, koneksi ke klaster, impor database Northwind, serta eksplorasi tabel, function, dan trigger pada YSQL.</p>
+      <p>📅 <strong>6 Desember 2026</strong> &ndash; <strong>5 Desember 2028</strong></p>
+      <p><a href="05/README.md"><strong>Baca Laporan Lengkap &rarr;</strong></a></p>
+    </td>
+  </tr>
 </table>
 
 ---
